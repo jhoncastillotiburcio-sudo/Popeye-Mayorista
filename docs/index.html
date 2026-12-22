@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5531f">
+  <title>Popeye Mayorista | Ofertas y productos</title>
+  <meta name="description" content="Explorá las ofertas de Popeye Mayorista, compará precios por unidad y descargá nuestras fichas y flyers.">
+  <link rel="icon" href="img/ancla.svg">
+  <link rel="stylesheet" href="estilos.css">
+  <script defer src="productos.js"></script>
+  <script defer src="fotos-locales.js"></script>
+  <script defer src="flyers.js"></script>
+  <script defer src="catalogo.js"></script>
+</head>
+<body>
+  <header>
+    <div class="ancho barra">
+      <a class="marca" href="#promociones"><img src="img/ancla.svg" width="43" height="43" alt=""><span>Popeye <b>Mayorista</b></span></a>
+      <nav aria-label="Catálogo">
+        <a href="#promociones"><i data-icon="etiqueta"></i>Promociones</a>
+        <a href="#productos"><i data-icon="caja"></i>Productos</a>
+        <a href="#comparar"><i data-icon="balanza"></i>Comparar</a>
+        <a href="#flyers"><i data-icon="foto"></i>Flyers</a>
+      </nav>
+      <a href="#guardados" aria-label="Guardados" class="guardados"><i data-icon="corazon"></i><span>Guardados</span><b id="total">0</b></a>
+    </div>
+  </header>
+  <main class="ancho">
+    <!-- Cambiá el título y el mensaje del banner en este bloque. -->
+    <section class="portada" id="portada">
+      <div class="mensaje">
+        <div class="sello"><i data-icon="ancla"></i> POPEYE MAYORISTA</div>
+        <h1>Comprá más,<br>ahorrá más.</h1>
+        <p>Ofertas para tu kiosco, almacén o supermercado.</p>
+      </div>
+      <div class="bodegon" aria-hidden="true" id="bodegon"></div>
+    </section>
+    <section aria-labelledby="titulo">
+      <div class="encabezado">
+        <h2 id="titulo">Promociones</h2>
+        <div class="controles">
+          <label class="buscar"><i data-icon="buscar"></i><input type="search" id="texto" aria-label="Buscar productos" placeholder="Buscar productos…"></label>
+          <label class="selector"><select id="orden" aria-label="Ordenar por">
+            <option value="original">Destacados</option>
+            <option value="az">Nombre A-Z</option>
+            <option value="precio">Menor precio</option>
+            <option value="unidad">Menor precio por unidad</option>
+          </select><i data-icon="abajo"></i></label>
+        </div>
+      </div>
+      <div class="filtros">
+        <div id="categorias" role="group" aria-label="Categorías"></div>
+        <label class="selector"><select id="presentacion" aria-label="Presentación">
+          <option value="">Todas las presentaciones</option>
+          <option>Unidad</option><option>Pack</option><option>Caja</option><option>Bulto</option><option>Palet</option>
+        </select><i data-icon="abajo"></i></label>
+      </div>
+      <p id="ayuda" role="status"></p>
+      <div id="resultados" class="grilla"></div>
+      <noscript>Activá JavaScript para ver las promociones y comparar precios.</noscript>
+    </section>
+  </main>
+  <footer class="ancho">
+    <a class="marca" href="#promociones"><img src="img/ancla.svg" alt="" width="34" height="34">Popeye Mayorista</a>
+    <span id="aviso"></span>
+    <a href="#promociones" id="inicio">Volver al inicio</a>
+  </footer>
+  <dialog id="detalle" aria-labelledby="nombre">
+    <div class="superior"><h2 id="nombre"></h2><button id="cerrar" aria-label="Cerrar"><i data-icon="cerrar"></i></button></div>
+    <div class="panel">
+      <div class="vista"><canvas id="afiche" aria-label="Vista previa"></canvas></div>
+      <div class="opciones">
+        <p id="info"></p>
+        <div class="grupo" id="tipo"><button>Flyer</button><button>Ficha</button></div>
+        <div id="formatos"><button>9:16 · Historias</button><button>1200 × 1200 · Redes</button><button>A4 horizontal</button></div>
+        <button class="principal" id="png"><i data-icon="descargar"></i>Descargar PNG</button>
+        <button id="pdf"><i data-icon="descargar"></i>Descargar PDF</button>
+        <button id="copiar"><i data-icon="copiar"></i>Copiar texto</button>
+        <p id="estado" role="status"></p>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
